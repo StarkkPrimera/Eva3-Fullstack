@@ -1,20 +1,23 @@
+import { useState } from 'react';
 import { Container, Nav, Navbar } from 'react-bootstrap';
 import { Link, NavLink } from 'react-router-dom';
 
 export default function NavbarApp({ titulo = 'Sistema Fullstack' }) {
+  const [expandido, setExpandido] = useState(false);
   return (
-    <Navbar bg="dark" variant="dark" expand="lg" className="mb-4 shadow-sm">
-      <Container>
-        <Navbar.Brand as={Link} to="/">
+    <Navbar variant="dark" expand="lg" expanded={expandido} onToggle={setExpandido} collapseOnSelect className="andes-navbar" aria-label="Navegación principal">
+      <Container fluid className="andes-shell">
+        <Navbar.Brand as={Link} to="/" className="andes-wordmark">
+          <span className="andes-brand-mark" aria-hidden="true">AD</span>
           {titulo}
         </Navbar.Brand>
-        <Navbar.Toggle aria-controls="menu-principal" />
+        <Navbar.Toggle aria-controls="menu-principal" aria-expanded={expandido} label="Abrir o cerrar el menú" />
         <Navbar.Collapse id="menu-principal">
-          <Nav className="me-auto">
-            <Nav.Link as={NavLink} to="/" end>
+          <Nav className="ms-auto andes-nav-links">
+            <Nav.Link as={NavLink} to="/" eventKey="/" end>
               Inicio
             </Nav.Link>
-            <Nav.Link as={NavLink} to="/sucursales">
+            <Nav.Link as={NavLink} to="/sucursales" eventKey="/sucursales">
               Sucursales
             </Nav.Link>
           </Nav>

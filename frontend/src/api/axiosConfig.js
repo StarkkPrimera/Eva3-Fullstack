@@ -1,37 +1,25 @@
 import axios from 'axios';
 
-// Cambiar según proyecto:
-// 8081 -> Nómada Austral
-// 8082 -> AndesDrive
-// 8083 -> Pulso Urbano Gym
-const PUERTO_BACKEND = 8082;
-
 const apiClient = axios.create({
-  baseURL: `http://localhost:${PUERTO_BACKEND}/api/v1`,
-  headers: {
-    'Content-Type': 'application/json',
-  },
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8082/api/v1',
+  timeout: 10000,
+  headers: { Accept: 'application/json' },
 });
 
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    const data = error.response?.data;
-    let mensajeLegible = 'Error de conexión con el servidor.';
-
-    if (data) {
-      if (data.detalles) {
-        // Errores de @Valid (MethodArgumentNotValidException)
-        mensajeLegible = Object.entries(data.detalles)
-          .map(([campo, msg]) => `${campo}: ${msg}`)
-          .join(' | ');
-      } else if (data.mensaje) {
-        // Errores de regla de negocio (RuntimeException)
-        mensajeLegible = data.mensaje;
-      }
+    const datos = error.response?.data;
+    if (datos?.detalles) {
+      error.message = Object.values(datos.detalles).join(' ');
+    } else if (datos?.mensaje) {
+      error.message = datos.mensaje;
+    } else if (!error.response) {
+      error.message = 'No se pudo conectar con AndesDrive. Revisa que Spring Boot esté ejecutándose en el puerto 8082.';
+    } else {
+      error.message = 'AndesDrive no pudo completar la operación.';
     }
-
-    return Promise.reject(new Error(mensajeLegible));
+    return Promise.reject(error);
   }
 );
 

@@ -1,23 +1,31 @@
-import { Button, Card, Col, Row } from 'react-bootstrap';
+import { Card, Col, Row } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
+
+const modulos = [
+  { ruta: '/sucursales', titulo: 'Sucursales', descripcion: 'Administra los puntos de retiro y devolución.' },
+];
 
 export default function InicioPage() {
   return (
-    <Row className="justify-content-center mt-4">
-      <Col md={8}>
-        <Card className="shadow-sm">
-          <Card.Body className="p-4">
-            <Card.Title as="h2">Panel de Gestión Operativa</Card.Title>
-            <Card.Text className="text-muted">
-              Aplicación frontend desarrollada en React + Vite conectada a la API RESTful
-              de Spring Boot. Selecciona un módulo para gestionar los registros.
-            </Card.Text>
-            <Button as={Link} to="/sucursales" variant="primary">
-              Ir a Gestión de Sucursales
-            </Button>
-          </Card.Body>
-        </Card>
-      </Col>
-    </Row>
+    <>
+      <header className="andes-home-heading mb-4">
+        <h1 className="andes-heading">Gestión de arriendos AndesDrive</h1>
+      </header>
+      <Row xs={1} sm={2} lg={4} className="g-3">
+        {modulos.map(({ ruta, titulo, descripcion }) => (
+          <Col key={ruta}>
+            <Card className="h-100 andes-card andes-module">
+              <Card.Body className="d-flex flex-column align-items-start">
+                <Card.Title as="h2" className="h5">{titulo}</Card.Title>
+                <Card.Text className="flex-grow-1">{descripcion}</Card.Text>
+                <Link to={ruta} className="btn btn-sm btn-outline-primary andes-entry-link">
+                  Ir a {titulo.toLowerCase()} <span aria-hidden="true">→</span>
+                </Link>
+              </Card.Body>
+            </Card>
+          </Col>
+        ))}
+      </Row>
+    </>
   );
 }

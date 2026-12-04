@@ -7,8 +7,8 @@ import InicioPage from './pages/InicioPage';
 export default function App() {
   return (
     <BrowserRouter>
-      <NavbarApp titulo="Examen Fullstack" />
-      <Container>
+      <NavbarApp titulo="AndesDrive" />
+      <Container as="main" fluid className="andes-shell andes-main">
         <Routes>
           <Route path="/" element={<InicioPage />} />
           <Route path="/sucursales" element={<CrudEntidadPage />} />

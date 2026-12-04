@@ -22,5 +22,4 @@ export const crearServicioCrud = (recurso) => ({
   },
 });
 
-// Ejemplo instanciado para sucursales (funciona en AndesDrive y Pulso Urbano)
 export const sucursalService = crearServicioCrud('sucursales');
