@@ -5,6 +5,7 @@ const modulos = [
   { ruta: '/sucursales', titulo: 'Sucursales', descripcion: 'Administra los puntos de retiro y devolución.' },
   { ruta: '/clientes', titulo: 'Conductores', descripcion: 'Registra conductores y sus licencias.' },
   { ruta: '/vehiculos', titulo: 'Flota vehicular', descripcion: 'Consulta la disponibilidad y asigna vehículos a una sucursal.' },
+  { ruta: '/arriendos', titulo: 'Arriendos', descripcion: 'Crea contratos y consulta los montos de arriendo.' },
 ];
 
 export default function InicioPage() {

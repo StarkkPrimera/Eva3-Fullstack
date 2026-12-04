@@ -1,109 +1,80 @@
-# ⚛️ Frontend Base React — Evaluación Fullstack
+# AndesDrive · Sumativa N.º 3 Fullstack
 
-Proyecto base estandarizado en **React + Vite** diseñado como punto de partida para conectar e implementar las vistas funcionales de cualquiera de los tres sistemas de la evaluación:
+**Mundo asignado** — Mundo B, AndesDrive
 
-* 🏔️ **Nómada Austral** (Agencia de Turismo — Puerto Backend `8081`)
-* 🚙 **AndesDrive** (Rent a Car — Puerto Backend `8082`)
-* 🏋️ **Pulso Urbano Gym** (Gestión de Gimnasio — Puerto Backend `8083`)
+**Integrantes** — Vicente Durán, Joshua Orellana y Gabriel Pérez
 
----
+Este repositorio contiene el frontend para administrar sucursales, conductores, vehículos y contratos de arriendo. Partimos del starter `react-frontend-base` en React + Vite e integramos la API oficial de Spring Boot. React Router DOM organiza la navegación y React-Bootstrap presenta los formularios, tablas, indicadores de carga y alertas. Axios centraliza las llamadas REST y los mensajes de error.
 
-## 1. 🎯 Definición del Proyecto
+## Cómo ejecutar la entrega
 
-Este *Starter Kit* entrega la arquitectura base, la configuración de enrutamiento, el cliente HTTP con manejo centralizado de excepciones de negocio (`400 Bad Request`) y el entorno de pruebas unitarias/integración. Incluye un módulo de ejemplo funcional (`/sucursales`) que sirve como plantilla para construir los **5 casos de uso** exigidos en la pauta de evaluación.
+### 1. Iniciar Spring Boot y SQLite
 
----
+Con un JDK 17 o compatible y Maven disponibles, extraiga el backend oficial `spring-andes-drive-main.zip`. Abra una terminal en la carpeta que contiene `pom.xml`. Inicie el servidor con el siguiente comando.
 
-## 2. 📦 Dependencias Instaladas
-
-### Producción (`dependencies`)
-| Paquete | Propósito en el Proyecto |
-| :--- | :--- |
-| **`react` & `react-dom`** | Librería principal para la construcción de interfaces basadas en componentes y estado. |
-| **`react-router-dom`** | Enrutamiento SPA (Single Page Application) para navegar entre los módulos sin recargar la página. |
-| **`axios`** | Cliente HTTP para consumir los endpoints REST (`/api/v1/...`) e interceptar respuestas de error. |
-| **`bootstrap` & `react-bootstrap`** | Sistema de grillas, formularios, tablas, alertas y navegación responsiva. |
-
-### Desarrollo y Testing (`devDependencies`)
-| Paquete | Propósito en el Proyecto |
-| :--- | :--- |
-| **`vite` & `@vitejs/plugin-react`** | Empaquetador y servidor de desarrollo ultrarrápido. |
-| **`vitest` & `jsdom`** | Motor de ejecución de pruebas automatizadas con simulación de DOM en memoria. |
-| **`@testing-library/react`** | Utilidades para renderizar componentes y consultar elementos como lo haría un usuario real. |
-| **`@testing-library/user-event`** | Simulación realista de interacciones (clics, escritura en inputs, envío de formularios). |
-| **`@testing-library/jest-dom`** | Matchers semánticos para aserciones (`toBeInTheDocument()`, `toHaveTextContent()`, etc.). |
-
----
-
-## 3. 🚀 Instalación y Ejecución
-
-1. **Instalar dependencias:**
-   ```bash
-   npm install
-   ```
-2. **Levantar servidor de desarrollo (`http://localhost:5173`):**
-   ```bash
-   npm run dev
-   ```
-3. **Ejecutar suite de pruebas automatizadas:**
-   ```bash
-   npm test
-   ```
-
----
-
-## 4. 🛠️ Instrucciones para Adaptar y Complementar según tu Proyecto
-
-Para completar los **5 casos de uso** del sistema asignado, sigue estos 5 pasos en orden:
-
-### Paso 1: Configurar el Puerto del Backend
-Abre `src/api/axiosConfig.js` y ajusta la constante `PUERTO_BACKEND` según el sistema que te corresponda:
-
-```javascript
-// 8081 -> Nómada Austral
-// 8082 -> AndesDrive
-// 8083 -> Pulso Urbano Gym
-const PUERTO_BACKEND = 8082;
+```powershell
+mvn spring-boot:run
 ```
 
-### Paso 2: Declarar los Servicios de tus Entidades
-En `src/api/entidadService.js`, instancia los servicios necesarios utilizando `crearServicioCrud('nombre-endpoint')` o agrega métodos personalizados (como `PATCH` o filtros `GET`) según los endpoints documentados en tu **Swagger UI**:
+Deje esta terminal abierta. Spring Boot inicia en el **puerto `8082`**. Con la conexión `jdbc:sqlite:andesdrive.db` crea o abre **`andesdrive.db`** en esa carpeta. Hibernate prepara las tablas y `DataLoader` añade los datos de ejemplo cuando la base es nueva. SQLite se ejecuta dentro del backend. [Comprobar la API de sucursales](http://localhost:8082/api/v1/sucursales) · [Swagger UI](http://localhost:8082/swagger-ui/index.html)
 
-* **Si te tocó Nómada Austral (`8081`):**
-  * `destinos`, `paquetes`, `clientes`, `reservas` (incluir `PATCH /reservas/{id}/cancelar`) y `servicios-adicionales`.
-* **Si te tocó AndesDrive (`8082`):**
-  * `sucursales`, `vehiculos` (incluir `GET /vehiculos/disponibles`), `clientes`, `arriendos` e `inspecciones`.
-* **Si te tocó Pulso Urbano Gym (`8083`):**
-  * `sucursales`, `planes`, `socios` (incluir `PATCH /socios/{id}/estado`), `clases` (incluir `GET /clases/disponibles`) y `reservas` (incluir `PATCH /reservas/{id}/cancelar`).
+### 2. Iniciar el frontend
 
-### Paso 3: Crear las Páginas de cada Caso de Uso (`src/pages/`)
-Duplica `src/pages/CrudEntidadPage.jsx` para cada módulo de tu sistema y adapta:
-1. **El estado del formulario (`useState`)** para que coincida exactamente con los atributos JSON que espera el backend (puedes revisar los esquemas en `http://localhost:<PUERTO>/swagger-ui/index.html`).
-2. **Los selectores de relaciones (`<Form.Select>`):** Cuando una entidad dependa de otra (por ejemplo, elegir un `cliente` y un `vehiculo` para crear un `arriendo`), carga ambas listas en `useEffect` y envía el objeto anidado requerido por JPA:
-   ```javascript
-   // Ejemplo de payload con relación ManyToOne
-   {
-     diasArriendo: 3,
-     cliente: { id: Number(clienteId) },
-     vehiculo: { id: Number(vehiculoId) }
-   }
-   ```
-3. **El manejo de errores:** Mantén siempre `<AlertaError mensaje={error} />` conectado al `catch (err)` para evidenciar en pantalla las validaciones de negocio del backend (cupos agotados, socio suspendido, vehículo ocupado, etc.).
+Con Node.js 22 o superior, abra otra terminal en la raíz de este repositorio, donde se encuentra `package.json`.
 
-### Paso 4: Registrar las Rutas y el Menú de Navegación
-1. Agrega los enlaces `<Nav.Link as={NavLink} to="/...">` en `src/components/NavbarApp.jsx` siguiendo el **Mapa del Sitio** de tu proyecto.
-2. Declara cada `<Route path="/..." element={<TuPagina />} />` dentro de `src/App.jsx`.
+```powershell
+npm ci
+npm run dev
+```
 
-### Paso 5: Agregar Pruebas Unitarias en Vitest (`src/tests/`)
-Crea al menos un archivo `*.test.jsx` por cada módulo principal implementado, verificando:
-1. Renderizado correcto de datos simulados (`vi.mock`).
-2. Envío de formulario y actualización de vista.
-3. Despliegue de alerta visual (`role="alert"`) cuando el servicio retorna un error de negocio.
+Abra la URL indicada por Vite. El script `npm run dev` levanta la interfaz y el paso anterior prepara SQLite. Axios usa `http://localhost:8082/api/v1` de forma predeterminada. Para una API instalada en otra dirección, establezca `VITE_API_URL` con la URL base completa en `.env.local` y reinicie Vite. [Frontend local habitual](http://localhost:5173)
 
----
+## Casos de uso implementados
 
-## 5. ✅ Checklist Pre-Defensa Oral
-- [ ] El backend corre sin errores y Swagger UI responde en su puerto correspondiente.
-- [ ] Las 5 vistas del mapa del sitio navegan sin recargar la página ni mostrar errores en la consola del navegador.
-- [ ] Se visualizan correctamente los mensajes de error `400 Bad Request` provenientes de `GlobalExceptionHandler`.
-- [ ] Todos los tests ejecutados con `npm test` finalizan en verde (`PASS`).
+| Caso | Vista | Implementación |
+| --- | --- | --- |
+| CU-01 · Sucursales | `/sucursales` | Listar, crear y eliminar sucursales. |
+| CU-02 · Conductores | `/clientes` | Listar, registrar un conductor con su licencia y eliminarlo. |
+| CU-03 · Flota vehicular | `/vehiculos` | Listar vehículos con sucursal y estado, y registrar un vehículo asignando su sucursal en un desplegable. |
+| CU-04 · Contratos de arriendo | `/arriendos` | Listar y crear contratos, mostrar el monto calculado, reflejar el estado `ARRENDADO` y presentar la alerta HTTP 400 cuando el vehículo está ocupado. |
+
+Las rutas de React están en [App.jsx](src/App.jsx). La [configuración de Axios](src/api/axiosConfig.js) traduce las respuestas de error y los [servicios REST](src/api/entidadService.js) exponen las operaciones a las vistas. En contratos, el backend calcula el total como tarifa diaria multiplicada por los días y retorna el vehículo actualizado. La interfaz usa esa respuesta para reflejar el estado de inmediato.
+
+## Verificación
+
+```powershell
+npm test
+npm run build
+```
+
+Se verificaron **9 pruebas en 4 suites** con Vitest y Testing Library. Las pruebas simulan los servicios mediante `vi.mock()`. Los cuatro módulos también se probaron en el navegador contra la API real, incluida la respuesta HTTP 400 del arriendo.
+
+Para reproducir el CU-04, abra **Arriendos** y seleccione un conductor y un vehículo disponible. En la base inicial, la patente **`SX-KL-42`** tiene una tarifa de **$60.000 por día**. Un arriendo de **3 días** debe mostrar **$180.000** y el estado **ARRENDADO**. Intente crear otro contrato con ese mismo vehículo para ver la alerta. En **Flota vehicular** se puede comprobar el estado guardado.
+
+## Checklist de la Evaluación 3
+
+### Código fuente · 50 %
+
+- [x] Frontend basado en el starter React + Vite e integrado con el backend oficial de AndesDrive.
+- [x] Navegación SPA desde Inicio hacia los cuatro módulos mediante React Router DOM.
+- [x] Consumo REST mediante una instancia Axios en `src/api/axiosConfig.js`.
+- [x] Formularios, tablas responsivas, spinners y alertas en React-Bootstrap.
+- [x] CU-01 con listado, alta y eliminación de sucursales.
+- [x] CU-02 con listado, registro con licencia y eliminación de conductores.
+- [x] CU-03 con registro de vehículos mediante `Form.Select` y envío de la relación `sucursal: { id }`.
+- [x] CU-04 con conductor y vehículo seleccionados, total calculado por el backend, estado actualizado y alerta controlada al recibir un HTTP 400.
+- [x] Cuatro archivos `.test.jsx` en verde con `npm test`, uno por caso de uso.
+- [x] ZIP del código React con README, integrantes y mundo asignado. El paquete excluye `node_modules`.
+- [ ] Subida del ZIP en la plataforma dentro del plazo de clase.
+
+### Video de exposición · 50 %
+
+La pauta indica un video de **6 a 10 minutos**, con participación identificable de todo el equipo. La grabación debe cubrir los siguientes cinco hitos.
+
+1. Arquitectura y navegación SPA mediante React Router, con explicación de `useState` y `useEffect`.
+2. Consumo de la API mediante Axios, mostrando la configuración y el envío del JSON.
+3. Creación del arriendo y cambio de estado del vehículo en la interfaz.
+4. Segundo intento con un vehículo ocupado y alerta visible de HTTP 400.
+5. Ejecución de `npm test`, cuatro suites en verde y explicación de `vi.mock()`.
+
+- [ ] Enlace del video enviado y permisos de visualización comprobados.

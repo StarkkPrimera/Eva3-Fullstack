@@ -25,3 +25,6 @@ export const crearServicioCrud = (recurso) => ({
 export const sucursalService = crearServicioCrud('sucursales');
 export const clienteService = crearServicioCrud('clientes');
 export const vehiculoService = crearServicioCrud('vehiculos');
+
+const { listar, crear } = crearServicioCrud('arriendos');
+export const arriendoService = { listar, crear };

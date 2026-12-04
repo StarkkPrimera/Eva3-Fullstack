@@ -22,6 +22,7 @@ export default function NavbarApp({ titulo = 'Sistema Fullstack' }) {
             </Nav.Link>
             <Nav.Link as={NavLink} to="/clientes" eventKey="/clientes">Conductores</Nav.Link>
             <Nav.Link as={NavLink} to="/vehiculos" eventKey="/vehiculos">Flota vehicular</Nav.Link>
+            <Nav.Link as={NavLink} to="/arriendos" eventKey="/arriendos">Arriendos</Nav.Link>
           </Nav>
         </Navbar.Collapse>
       </Container>
