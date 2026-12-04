@@ -1,8 +1,10 @@
 import { Container } from 'react-bootstrap';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import NavbarApp from './components/NavbarApp';
+import ClientesPage from './pages/ClientesPage';
 import CrudEntidadPage from './pages/CrudEntidadPage';
 import InicioPage from './pages/InicioPage';
+import VehiculosPage from './pages/VehiculosPage';
 
 export default function App() {
   return (
@@ -12,6 +14,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<InicioPage />} />
           <Route path="/sucursales" element={<CrudEntidadPage />} />
+          <Route path="/clientes" element={<ClientesPage />} />
+          <Route path="/vehiculos" element={<VehiculosPage />} />
         </Routes>
       </Container>
     </BrowserRouter>

@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 
 const modulos = [
   { ruta: '/sucursales', titulo: 'Sucursales', descripcion: 'Administra los puntos de retiro y devolución.' },
+  { ruta: '/clientes', titulo: 'Conductores', descripcion: 'Registra conductores y sus licencias.' },
+  { ruta: '/vehiculos', titulo: 'Flota vehicular', descripcion: 'Consulta la disponibilidad y asigna vehículos a una sucursal.' },
 ];
 
 export default function InicioPage() {
